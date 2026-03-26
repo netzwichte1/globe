@@ -167,11 +167,16 @@ export function Earth({ dayTextureUrl, nightTextureUrl }: EarthProps) {
       Math.sin(time) * 5
     ).normalize()
 
-    // Smooth fade-in toward target (0 or 1)
+    // Fade in textures — fast lerp
     const current = uniforms.uTextureOpacity.value
     const target = textureTargetRef.current
     if (Math.abs(current - target) > 0.001) {
-      uniforms.uTextureOpacity.value += (target - current) * 0.05
+      uniforms.uTextureOpacity.value += (target - current) * 0.15
+    }
+
+    // Ensure shader picks up changed uniform values (textures + opacity)
+    if (materialRef.current) {
+      materialRef.current.uniformsNeedUpdate = true
     }
   })
 
