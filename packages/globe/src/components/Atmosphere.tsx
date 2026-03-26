@@ -23,13 +23,13 @@ void main() {
   vec3 viewDirection = normalize(-vPosition);
   float fresnel = 1.0 - dot(viewDirection, vNormal);
 
-  // Multi-layer glow: soft wide halo + bright edge
-  float softGlow = pow(fresnel, 2.0) * 0.4;
-  float edgeGlow = pow(fresnel, 5.0) * 1.0;
-  float combined = softGlow + edgeGlow;
+  // Subtle glow: thin bright edge + barely-there halo
+  float edgeGlow = pow(fresnel, 6.0) * 0.8;
+  float halo = pow(fresnel, 2.5) * 0.12;
+  float combined = edgeGlow + halo;
 
-  // Smooth fadeout to avoid hard edge
-  combined *= smoothstep(0.0, 0.3, fresnel);
+  // Smooth fadeout at inner edge
+  combined *= smoothstep(0.0, 0.2, fresnel);
 
   gl_FragColor = vec4(uColor, combined * uOpacity);
 }
@@ -49,7 +49,7 @@ export function Atmosphere({ color = DEFAULTS.atmosphereColor }: AtmosphereProps
   )
 
   return (
-    <mesh scale={[1.12, 1.12, 1.12]}>
+    <mesh scale={[1.06, 1.06, 1.06]}>
       <sphereGeometry args={[DEFAULTS.globeRadius, 64, 64]} />
       <shaderMaterial
         vertexShader={vertexShader}
