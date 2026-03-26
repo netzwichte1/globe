@@ -50,18 +50,36 @@ void main() {
 }
 `
 
-// Fallback: procedural gradient for immediate display
+// Fallback: procedural earth-like texture for immediate display
 function createFallbackTexture(): THREE.Texture {
   const canvas = document.createElement('canvas')
-  canvas.width = 256
-  canvas.height = 128
+  canvas.width = 512
+  canvas.height = 256
   const ctx = canvas.getContext('2d')!
-  const gradient = ctx.createLinearGradient(0, 0, 0, 128)
-  gradient.addColorStop(0, '#1a3a5c')
-  gradient.addColorStop(0.5, '#2a5a8c')
-  gradient.addColorStop(1, '#1a3a5c')
-  ctx.fillStyle = gradient
-  ctx.fillRect(0, 0, 256, 128)
+
+  // Base ocean gradient (dark at poles, brighter at equator)
+  const bg = ctx.createLinearGradient(0, 0, 0, 256)
+  bg.addColorStop(0, '#0a1628')
+  bg.addColorStop(0.15, '#0f2040')
+  bg.addColorStop(0.35, '#153058')
+  bg.addColorStop(0.5, '#1a3a6c')
+  bg.addColorStop(0.65, '#153058')
+  bg.addColorStop(0.85, '#0f2040')
+  bg.addColorStop(1, '#0a1628')
+  ctx.fillStyle = bg
+  ctx.fillRect(0, 0, 512, 256)
+
+  // Add subtle noise for texture variation
+  const imageData = ctx.getImageData(0, 0, 512, 256)
+  const data = imageData.data
+  for (let i = 0; i < data.length; i += 4) {
+    const noise = (Math.random() - 0.5) * 12
+    data[i] = Math.max(0, Math.min(255, data[i] + noise))
+    data[i + 1] = Math.max(0, Math.min(255, data[i + 1] + noise))
+    data[i + 2] = Math.max(0, Math.min(255, data[i + 2] + noise))
+  }
+  ctx.putImageData(imageData, 0, 0)
+
   const texture = new THREE.CanvasTexture(canvas)
   texture.needsUpdate = true
   return texture
