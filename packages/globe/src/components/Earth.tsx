@@ -86,8 +86,8 @@ function createFallbackTexture(): THREE.Texture {
   return texture
 }
 
-const DEFAULT_DAY_URL = 'https://unpkg.com/three-globe@2.34.0/example/img/earth-blue-marble.jpg'
-const DEFAULT_NIGHT_URL = 'https://unpkg.com/three-globe@2.34.0/example/img/earth-night.jpg'
+const DEFAULT_DAY_URL = 'https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-blue-marble.jpg'
+const DEFAULT_NIGHT_URL = 'https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-night.jpg'
 
 interface EarthProps {
   dayTextureUrl?: string
@@ -128,17 +128,31 @@ export function Earth({ dayTextureUrl, nightTextureUrl }: EarthProps) {
       }
     }
 
+    loader.setCrossOrigin('anonymous')
+
     loader.load(
       dayUrl,
-      (tex) => { if (!cancelled) { uniforms.uDayTexture.value = tex; onLoad() } },
+      (tex) => {
+        if (!cancelled) {
+          console.log('[Globe] Day texture loaded')
+          uniforms.uDayTexture.value = tex
+          onLoad()
+        }
+      },
       undefined,
-      () => onLoad()
+      (err) => { console.warn('[Globe] Day texture failed:', dayUrl, err); onLoad() }
     )
     loader.load(
       nightUrl,
-      (tex) => { if (!cancelled) { uniforms.uNightTexture.value = tex; onLoad() } },
+      (tex) => {
+        if (!cancelled) {
+          console.log('[Globe] Night texture loaded')
+          uniforms.uNightTexture.value = tex
+          onLoad()
+        }
+      },
       undefined,
-      () => onLoad()
+      (err) => { console.warn('[Globe] Night texture failed:', nightUrl, err); onLoad() }
     )
 
     return () => { cancelled = true }
