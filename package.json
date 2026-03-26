@@ -1,0 +1,10 @@
+{
+  "name": "globe-monorepo",
+  "private": true,
+  "workspaces": ["packages/*", "apps/*"],
+  "scripts": {
+    "dev": "cd apps/demo && npm run dev",
+    "build": "cd packages/globe && npm run build",
+    "test": "cd packages/globe && npm run test"
+  }
+}
