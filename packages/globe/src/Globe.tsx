@@ -1,7 +1,8 @@
 import { useRef, useState, useEffect, useMemo, useCallback } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { OrbitControls, Stars } from '@react-three/drei'
-import { EffectComposer, Bloom } from '@react-three/postprocessing'
+// Bloom disabled — causes flicker with transparent shaderMaterials
+// import { EffectComposer, Bloom } from '@react-three/postprocessing'
 import { GlobeContext } from './GlobeContext'
 import { Earth } from './components/Earth'
 import { Atmosphere } from './components/Atmosphere'
@@ -100,17 +101,8 @@ function GlobeScene({
         onEnd={handleEnd}
       />
 
-      {quality === 'high' && (
-        <EffectComposer multisampling={0} disableNormalPass>
-          <Bloom
-            luminanceThreshold={DEFAULTS.bloomThreshold}
-            luminanceSmoothing={0.3}
-            intensity={DEFAULTS.bloomIntensity}
-            radius={DEFAULTS.bloomRadius}
-            mipmapBlur
-          />
-        </EffectComposer>
-      )}
+      {/* Bloom removed — incompatible with transparent shaderMaterials.
+          Arcs/points use toneMapped={false} + bright colors for glow effect. */}
     </GlobeContext.Provider>
   )
 }

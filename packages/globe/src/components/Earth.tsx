@@ -31,28 +31,21 @@ void main() {
   vec3 dayColor = texture2D(uDayTexture, vUv).rgb;
   vec3 nightColor = texture2D(uNightTexture, vUv).rgb;
 
-  // Darken textures for moody space aesthetic
-  dayColor *= 0.35;
-  nightColor *= 0.6;
-
   vec3 normal = normalize(vNormal);
   float sunDot = dot(normal, normalize(uSunDirection));
-  float dayFactor = smoothstep(-0.15, 0.3, sunDot);
+  float dayFactor = smoothstep(-0.1, 0.2, sunDot);
 
-  vec3 texColor = mix(nightColor, dayColor, dayFactor);
+  vec3 texColor = mix(nightColor * 0.8, dayColor, dayFactor);
 
   // Blend with fallback color based on texture load progress
-  vec3 fallback = vec3(0.05, 0.1, 0.18);
+  vec3 fallback = vec3(0.1, 0.23, 0.36);
   vec3 color = mix(fallback, texColor, uTextureOpacity);
 
-  // Subtle specular on oceans only (tight highlight)
+  // Subtle specular on oceans
   vec3 viewDir = normalize(cameraPosition - vPosition);
   vec3 reflectDir = reflect(-normalize(uSunDirection), normal);
-  float spec = pow(max(dot(viewDir, reflectDir), 0.0), 128.0);
-  color += vec3(spec * uSpecularIntensity * dayFactor * 0.3);
-
-  // Hard clamp — earth must never trigger bloom
-  color = min(color, vec3(0.4));
+  float spec = pow(max(dot(viewDir, reflectDir), 0.0), 32.0);
+  color += vec3(spec * uSpecularIntensity * dayFactor);
 
   gl_FragColor = vec4(color, 1.0);
 }
