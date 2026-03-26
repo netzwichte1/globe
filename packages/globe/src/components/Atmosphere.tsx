@@ -49,7 +49,7 @@ export function Atmosphere({ color = DEFAULTS.atmosphereColor }: AtmosphereProps
   )
 
   return (
-    <mesh scale={[1.06, 1.06, 1.06]}>
+    <mesh scale={[1.06, 1.06, 1.06]} renderOrder={999}>
       <sphereGeometry args={[DEFAULTS.globeRadius, 64, 64]} />
       <shaderMaterial
         vertexShader={vertexShader}
@@ -58,6 +58,7 @@ export function Atmosphere({ color = DEFAULTS.atmosphereColor }: AtmosphereProps
         transparent
         side={THREE.BackSide}
         depthWrite={false}
+        depthTest={false}
       />
     </mesh>
   )

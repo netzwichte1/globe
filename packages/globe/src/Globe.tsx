@@ -101,12 +101,13 @@ function GlobeScene({
       />
 
       {quality === 'high' && (
-        <EffectComposer>
+        <EffectComposer multisampling={0} disableNormalPass>
           <Bloom
             luminanceThreshold={DEFAULTS.bloomThreshold}
             luminanceSmoothing={0.3}
             intensity={DEFAULTS.bloomIntensity}
             radius={DEFAULTS.bloomRadius}
+            mipmapBlur
           />
         </EffectComposer>
       )}
