@@ -43,8 +43,11 @@ void main() {
 
   vec3 viewDir = normalize(cameraPosition - vPosition);
   vec3 reflectDir = reflect(-normalize(uSunDirection), normal);
-  float spec = pow(max(dot(viewDir, reflectDir), 0.0), 32.0);
+  float spec = pow(max(dot(viewDir, reflectDir), 0.0), 64.0);
   color += vec3(spec * uSpecularIntensity * dayFactor);
+
+  // Clamp to prevent earth from triggering bloom (only arcs/points should glow)
+  color = min(color, vec3(0.85));
 
   gl_FragColor = vec4(color, 1.0);
 }
