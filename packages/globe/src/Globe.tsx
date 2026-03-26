@@ -91,8 +91,9 @@ export function Globe({
     >
       <Canvas
         camera={{ position: [0, 0, 2.5], fov: 45 }}
+        dpr={[1, 2]}
         style={{ background: backgroundColor }}
-        gl={{ antialias: true, alpha: false }}
+        gl={{ antialias: true, alpha: false, preserveDrawingBuffer: true }}
       >
         <GlobeContext.Provider value={contextValue}>
           {/* Lighting */}
