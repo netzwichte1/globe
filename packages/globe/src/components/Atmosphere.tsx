@@ -21,7 +21,8 @@ uniform float uOpacity;
 
 void main() {
   vec3 viewDirection = normalize(-vPosition);
-  float fresnel = 1.0 - dot(viewDirection, vNormal);
+  // BackSide: normals point away from camera, flip for correct fresnel
+  float fresnel = 1.0 + dot(viewDirection, vNormal);
 
   // Subtle glow: thin bright edge + barely-there halo
   float edgeGlow = pow(fresnel, 6.0) * 0.8;

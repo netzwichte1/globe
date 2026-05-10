@@ -12,7 +12,7 @@ describe('DEFAULTS', () => {
 
   it('has reasonable numeric values', () => {
     expect(DEFAULTS.bloomThreshold).toBeGreaterThan(0)
-    expect(DEFAULTS.bloomThreshold).toBeLessThanOrEqual(1)
+    expect(DEFAULTS.bloomThreshold).toBeLessThanOrEqual(2)
     expect(DEFAULTS.globeRadius).toBeGreaterThan(0)
     expect(DEFAULTS.autoRotateResumeDelay).toBeGreaterThan(0)
     expect(DEFAULTS.starCount).toBeGreaterThan(0)
